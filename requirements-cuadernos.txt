@@ -1,0 +1,6 @@
+-r requirements.txt
+ipykernel==7.4.0
+Jinja2==3.1.6
+matplotlib==3.11.2
+notebook==7.6.5
+python-calamine==0.10.0

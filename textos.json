@@ -1,0 +1,4 @@
+{
+  "hallazgo": "El modelo detectó al 94,5 % de los clientes que no pagaron y ya tenían algún mes de atraso, pero solo al 17,3 % de los que no tenían atrasos. Entre los clientes con atrasos, avisó del 87,0 %. Con el umbral elegido, su F1 (0,51) es similar al de una regla que avisa cuando hay al menos un mes de atraso (0,51). Fuente: Cuaderno 2, celdas 18 y 19.",
+  "implicacion": "El jefe de cobranza puede usar el historial de atrasos como punto de partida para decidir a quién contactar, pero que no haya aviso no asegura que un cliente sin atrasos pagará. El modelo aún no justifica reemplazar la regla simple. Antes de usarlo, habría que validarlo con datos recientes del banco y hacer un piloto que compare los pagos de clientes contactados y no contactados."
+}
