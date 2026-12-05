@@ -1,0 +1,45 @@
+name: Mantener la app activa
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  visitar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar Playwright
+        run: |
+          pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium
+      - name: Abrir la app y reactivarla si está suspendida
+        run: |
+          python - <<'FIN'
+          import time
+          from playwright.sync_api import sync_playwright
+
+          URL = "https://uss-solemne3-grupo14-riesgo-pago.streamlit.app/"
+          with sync_playwright() as p:
+              navegador = p.chromium.launch()
+              pagina = navegador.new_page()
+              pagina.goto(URL, wait_until="domcontentloaded")
+              limite = time.time() + 300
+              while time.time() < limite:
+                  boton = pagina.get_by_role("button", name="Yes, get this app back up!")
+                  if boton.count():
+                      print("La app estaba suspendida; se reactiva.")
+                      boton.click()
+                  for marco in pagina.frames:
+                      if "/~/+/" in marco.url and marco.get_by_text("Explorar los resultados de la prueba").count():
+                          print("La app cargó correctamente.")
+                          navegador.close()
+                          raise SystemExit(0)
+                  pagina.wait_for_timeout(5000)
+              navegador.close()
+              raise SystemExit("La app no cargó en 5 minutos.")
+          FIN
